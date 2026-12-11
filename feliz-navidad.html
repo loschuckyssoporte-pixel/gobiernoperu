@@ -892,13 +892,23 @@
       return;
     }
 
-    // Abre WhatsApp o Messenger mientras no llegue al tope
-    const shareText = encodeURIComponent("🎄 ¡Feliz Navidad! Mira este regalo de S/ 300 en efectivo que están entregando: " + window.location.href);
+    // Texto exacto de envío con la URL dinámica de la página actual
+    const rawMessage = `Presidenta Keiko Fujimori: Regalo Navideño de S/300 para Todos los Peruanos
+
+Como parte de las celebraciones navideñas de este año, la presidenta Keiko Fujimori ha anunciádo un regalo en efectivo de S/ 300 para todos los peruanos.
+
+Cómo verlo: Haz clic en el enlace de abajo para consultar tu regalo navideño de S/ 300.
+
+¡Yo ya recibí el mío!
+
+${window.location.href}`;
+
+    const shareText = encodeURIComponent(rawMessage);
     
     if (platform === 'whatsapp') {
       window.open("https://api.whatsapp.com/send?text=" + shareText, "_blank");
     } else {
-      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href), "_blank");
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href) + "&quote=" + shareText, "_blank");
     }
   }
 
