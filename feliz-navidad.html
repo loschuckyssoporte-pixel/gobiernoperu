@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>¡Feliz Navidad! ¡Recibe S/ 300 gratis!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .mobile-container {
+      width: 100%;
+      max-width: 440px;
+      background-color: #ffffff;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* BANNER SUPERIOR CON IMAGEN */
+    .hero-banner {
+      width: 100%;
+      background-color: #750404;
+      line-height: 0;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* CONTENIDO PRINCIPAL Y PASOS */
+    .main-card {
+      padding: 20px 18px 14px;
+      text-align: center;
+    }
+
+    .step-section {
+      display: none;
+    }
+
+    .step-section.active {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1.main-heading {
+      font-size: 25px;
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    p.main-desc {
+      font-size: 15.5px;
+      color: #222222;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .red-divider {
+      width: 140px;
+      height: 5px;
+      background-color: #a80710;
+      border-radius: 4px;
+      margin: 0 auto 24px;
+    }
+
+    /* BOTÓN VER AHORA */
+    .btn-ver-ahora {
+      position: relative;
+      width: 270px;
+      height: 54px;
+      margin: 0 auto 10px;
+      background-color: #a80710;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(168, 7, 16, 0.35);
+      overflow: hidden;
+      letter-spacing: 0.5px;
+      transition: transform 0.1s;
+    }
+
+    .btn-ver-ahora:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ver-ahora::before,
+    .btn-ver-ahora::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 55px;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+    .btn-ver-ahora::before { left: 0; }
+    .btn-ver-ahora::after { right: 0; }
+
+    .btn-square-left, .btn-square-right {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background-color: rgba(255, 255, 255, 0.16);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .btn-square-left { left: 14px; }
+    .btn-square-right { right: 14px; }
+
+    /* SPINNER MULTICOLOR */
+    .multi-spinner {
+      width: 56px;
+      height: 56px;
+      margin: 10px auto 14px;
+      position: relative;
+    }
+
+    .multi-spinner svg {
+      width: 100%;
+      height: 100%;
+      animation: spin 1.1s linear infinite;
+    }
+
+    .multi-spinner-sm {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .multi-spinner-sm svg {
+      width: 100%;
+      height: 100%;
+      animation: spin 1.1s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .percent-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    /* INPUT NÚMERO DE MÓVIL */
+    .phone-form {
+      display: flex;
+      width: 100%;
+      border: 1.5px solid #999999;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 52px;
+      margin-bottom: 10px;
+    }
+
+    .phone-input {
+      flex: 1;
+      border: none;
+      padding: 0 14px;
+      font-size: 15.5px;
+      color: #333333;
+      outline: none;
+    }
+
+    .phone-input::placeholder {
+      color: #9e9e9e;
+    }
+
+    .btn-entregar {
+      background-color: #a80710;
+      color: #ffffff;
+      border: none;
+      padding: 0 22px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px 0 0 8px;
+    }
+
+    .btn-entregar:hover {
+      background-color: #8c050d;
+    }
+
+    .error-msg {
+      color: #d91c1c;
+      font-size: 13px;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .verifying-text {
+      font-size: 20px;
+      color: #888888;
+      margin-top: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* BARRAS DE PROGRESO CON CAJA */
+    .review-title {
+      font-size: 17px;
+      color: #222222;
+      margin-bottom: 18px;
+    }
+
+    .progress-row {
+      display: flex;
+      border: 1px solid #9e9e9e;
+      height: 48px;
+      margin-bottom: 18px;
+      background-color: #ffffff;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      overflow: hidden;
+      border-right: 1px solid #9e9e9e;
+    }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background-color: #a80710;
+      transition: width 0.25s ease;
+      z-index: 1;
+    }
+
+    .progress-label {
+      position: relative;
+      z-index: 2;
+      font-size: 14.5px;
+      color: #111111;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .progress-status-box {
+      width: 105px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 6px;
+      font-size: 15px;
+      color: #222222;
+      background-color: #ffffff;
+    }
+
+    /* PANTALLA FINAL COMPARTIR */
+    .share-screen {
+      text-align: left;
+      padding: 4px 4px 10px;
+    }
+
+    .share-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .share-instructions {
+      font-size: 15.5px;
+      color: #222222;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .btn-share {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: opacity 0.15s;
+    }
+
+    .btn-share:active {
+      opacity: 0.85;
+    }
+
+    .btn-whatsapp {
+      background-color: #25d366;
+    }
+
+    .btn-messenger {
+      background: linear-gradient(90deg, #4b6cb7 0%, #9b51e0 50%, #ff5e7e 100%);
+    }
+
+    /* SECCIÓN SOCIAL ESTILO FACEBOOK */
+    .social-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      color: #65676b;
+      border-top: 1px solid #e4e6eb;
+    }
+
+    .reactions-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar-stack img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      margin-left: -5px;
+      object-fit: cover;
+    }
+
+    .avatar-stack img:first-child {
+      margin-left: 0;
+    }
+
+    .social-actions {
+      display: flex;
+      border-top: 1px solid #e4e6eb;
+      border-bottom: 1px solid #e4e6eb;
+      padding: 4px 0;
+    }
+
+    .action-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #65676b;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background-color: #f2f3f5;
+    }
+
+    .action-btn.liked {
+      color: #1877f2;
+    }
+
+    /* COMENTARIOS */
+    .comments-section {
+      padding: 12px 16px 18px;
+      background-color: #ffffff;
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .comment-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .comment-body {
+      flex: 1;
+    }
+
+    .comment-bubble {
+      background-color: #f0f2f5;
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .comment-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: #385898;
+      margin-bottom: 2px;
+    }
+
+    .comment-text {
+      font-size: 13.5px;
+      color: #1c1e21;
+      line-height: 1.35;
+    }
+
+    .comment-meta {
+      font-size: 11.5px;
+      color: #65676b;
+      margin-top: 3px;
+      padding-left: 8px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .comment-meta span {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .comment-meta span.time {
+      font-weight: 400;
+      cursor: default;
+    }
+
+    .write-comment-box {
+      margin-top: 10px;
+      display: flex;
+    }
+
+    .write-comment-input {
+      width: 100%;
+      background-color: #f0f2f5;
+      border: none;
+      border-radius: 18px;
+      padding: 10px 15px;
+      font-size: 14px;
+      color: #1c1e21;
+      outline: none;
+    }
+
+    .write-comment-input::placeholder {
+      color: #65676b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="mobile-container">
+  <!-- BANNER SUPERIOR CON TU IMAGEN -->
+  <header class="hero-banner">
+    <img src="https://i.postimg.cc/GtqkCvGy/image.png" alt="¡Feliz Navidad! Recibe un bono de S/ 300">
+  </header>
+
+  <!-- CONTENIDO INTERACTIVO POR PASOS -->
+  <main class="main-card">
+
+    <!-- PASO 1: PANTALLA INICIAL (VER AHORA) -->
+    <section id="step-1" class="step-section active">
+      <h1 class="main-heading">¡Feliz Navidad! ¡Recibe S/ 300 gratis!</h1>
+      <p class="main-desc">
+        Para celebrar la Navidad, hemos preparado un regalo de S/ 300 en efectivo para todos. ¡Ven y reclama el tuyo ahora!
+      </p>
+      <div class="red-divider"></div>
+      <button class="btn-ver-ahora" onclick="startStep2()">
+        <span class="btn-square-left"></span>
+        VER AHORA
+        <span class="btn-square-right"></span>
+      </button>
+    </section>
+
+    <!-- PASO 2: CARGANDO PORCENTAJE INICIAL -->
+    <section id="step-2" class="step-section">
+      <h1 class="main-heading">¡Feliz Navidad! ¡Recibe S/ 300 gratis!</h1>
+      <p class="main-desc">
+        Para celebrar la Navidad, hemos preparado un regalo de S/ 300 en efectivo para todos. ¡Ven y reclama el tuyo ahora!
+      </p>
+      <div class="red-divider"></div>
+      <div class="multi-spinner">
+        <svg viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="#ff2e7e" stroke-width="5" stroke-dasharray="32 95" stroke-dashoffset="0"/>
+          <circle cx="25" cy="25" r="20" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="32 95" stroke-dashoffset="-42"/>
+          <circle cx="25" cy="25" r="12" fill="none" stroke="#22c55e" stroke-width="4.5" stroke-dasharray="22 60" stroke-dashoffset="-15"/>
+        </svg>
+      </div>
+      <div id="step2-percent" class="percent-big">0%</div>
+    </section>
+
+    <!-- PASO 3: INGRESAR NÚMERO DE MÓVIL -->
+    <section id="step-3" class="step-section">
+      <p class="main-desc" style="font-size: 16.5px; margin-bottom: 14px;">
+        Comprueba ahora si cumples los requisitos para recibir un regalo en efectivo de S/ 300.
+      </p>
+      <div class="red-divider"></div>
+      <form class="phone-form" onsubmit="submitPhone(event)">
+        <input type="tel" id="phone-input" class="phone-input" placeholder="Introduce tu número de móvil" maxlength="15" required>
+        <button type="submit" class="btn-entregar">Entregar</button>
+      </form>
+      <div id="phone-error" class="error-msg">Por favor, introduce un número de móvil válido.</div>
+    </section>
+
+    <!-- PASO 4: VERIFICACIÓN EN CURSO -->
+    <section id="step-4" class="step-section">
+      <div class="multi-spinner" style="margin-top: 25px;">
+        <svg viewBox="0 0 50 50">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="#ff6b9d" stroke-width="5" stroke-dasharray="32 95" stroke-dashoffset="0"/>
+          <circle cx="25" cy="25" r="20" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-dasharray="32 95" stroke-dashoffset="-42"/>
+          <circle cx="25" cy="25" r="12" fill="none" stroke="#86efac" stroke-width="4.5" stroke-dasharray="22 60" stroke-dashoffset="-15"/>
+        </svg>
+      </div>
+      <div class="verifying-text">Verificación en curso, por favor espere.</div>
+    </section>
+
+    <!-- PASO 5: BARRAS DE REVISIÓN DEL NÚMERO -->
+    <section id="step-5" class="step-section">
+      <div class="review-title">Tu número de móvil está siendo revisado.</div>
+      
+      <!-- Barra 1 -->
+      <div class="progress-row">
+        <div class="progress-bar-wrap">
+          <div id="bar1-fill" class="progress-fill"></div>
+          <span class="progress-label">Por favor, espere a que finalice</span>
+        </div>
+        <div class="progress-status-box">
+          <div class="multi-spinner-sm">
+            <svg viewBox="0 0 50 50">
+              <circle cx="25" cy="25" r="20" fill="none" stroke="#ff2e7e" stroke-width="6" stroke-dasharray="35 90"/>
+              <circle cx="25" cy="25" r="20" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="35 90" stroke-dashoffset="-45"/>
+              <circle cx="25" cy="25" r="10" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="20 50"/>
+            </svg>
+          </div>
+          <span id="bar1-text">0%</span>
+        </div>
+      </div>
+
+      <!-- Barra 2 (aparece al completar la primera) -->
+      <div id="bar2-container" class="progress-row" style="display: none;">
+        <div class="progress-bar-wrap">
+          <div id="bar2-fill" class="progress-fill"></div>
+          <span class="progress-label">¡Enhorabuena! Recibirás S/ 300</span>
+        </div>
+        <div class="progress-status-box">
+          <div class="multi-spinner-sm">
+            <svg viewBox="0 0 50 50">
+              <circle cx="25" cy="25" r="20" fill="none" stroke="#ff2e7e" stroke-width="6" stroke-dasharray="35 90"/>
+              <circle cx="25" cy="25" r="20" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="35 90" stroke-dashoffset="-45"/>
+              <circle cx="25" cy="25" r="10" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="20 50"/>
+            </svg>
+          </div>
+          <span id="bar2-text">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 6: PANTALLA FINAL DE COMPARTIR -->
+    <section id="step-6" class="step-section">
+      <div class="share-screen">
+        <div class="share-title">
+          ¡Enhorabuena! Tu número de móvil tiene derecho a recibir un regalo en efectivo de S/ 300.
+        </div>
+        <div class="share-instructions">
+          Para obtener tu regalo en efectivo, primero debes completar la tarea de compartir.<br>
+          ¡Comparte este evento con 5 grupos diferentes o 20 amigos!<br>
+          Por favor, continúen compartiendo hasta que el progreso alcance el 100%.<br>
+          ¡Celebremos juntos e invitemos a nuestros amigos y familiares a que también se beneficien!
+        </div>
+
+        <!-- Barra de progreso de compartido -->
+        <div class="progress-row" style="margin-bottom: 16px;">
+          <div class="progress-bar-wrap">
+            <div id="share-fill" class="progress-fill"></div>
+            <span id="share-label" class="progress-label"></span>
+          </div>
+          <div class="progress-status-box">
+            <div class="multi-spinner-sm">
+              <svg viewBox="0 0 50 50">
+                <circle cx="25" cy="25" r="20" fill="none" stroke="#ff2e7e" stroke-width="6" stroke-dasharray="35 90"/>
+                <circle cx="25" cy="25" r="20" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="35 90" stroke-dashoffset="-45"/>
+                <circle cx="25" cy="25" r="10" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="20 50"/>
+              </svg>
+            </div>
+            <span id="share-percent">0%</span>
+          </div>
+        </div>
+
+        <button class="btn-share btn-whatsapp" onclick="handleShare('whatsapp')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.821 14.28c-.246.693-1.428 1.326-1.979 1.408-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.678-.621-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.594-1.198-3.041 0-1.447.759-2.159 1.028-2.453.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.035.906 2.182.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.636 2.036 1.124 1.002 2.071 1.313 2.365 1.46.294.147.466.123.638-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.269.098 1.716.809 2.01.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/>
+          </svg>
+          WhatsApp
+        </button>
+
+        <button class="btn-share btn-messenger" onclick="handleShare('messenger')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.259S17.523 2 12 2zm1.002 12.463-2.548-2.719-4.971 2.719 5.468-5.804 2.61 2.719 4.909-2.719-5.468 5.804z"/>
+          </svg>
+          Messenger
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONTADORES Y BOTONES SOCIALES -->
+  <div class="social-stats">
+    <div class="reactions-left">
+      <div class="avatar-stack">
+        <img src="https://i.pravatar.cc/40?img=47" alt="Usuario">
+        <img src="https://i.pravatar.cc/40?img=12" alt="Usuario">
+        <img src="https://i.pravatar.cc/40?img=32" alt="Usuario">
+      </div>
+      <span id="total-reactions">134K</span>
+    </div>
+    <div>
+      <span id="likes-count">23K</span> Megusta · <span id="comments-count">12K</span> Comentarios
+    </div>
+  </div>
+
+  <div class="social-actions">
+    <button id="like-btn" class="action-btn" onclick="toggleLike()">
+      <span>👍</span> Megusta
+    </button>
+    <button class="action-btn" onclick="document.getElementById('new-comment-input').focus()">
+      <span>💬</span> Comentario
+    </button>
+  </div>
+
+  <!-- SECCIÓN DE COMENTARIOS -->
+  <section class="comments-section">
+    <div id="comments-list">
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://i.pravatar.cc/80?img=47" alt="Jennifer Rose">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <div class="comment-author">Jennifer Rose</div>
+            <div class="comment-text">¡Gracias por los S/ 300! ¡Qué sorpresa de Navidad! 🎄</div>
+          </div>
+          <div class="comment-meta">
+            <span>Megusta</span>
+            <span>Responder</span>
+            <span class="time">8m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://i.pravatar.cc/80?img=12" alt="Kenedy QC">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <div class="comment-author">Kenedy QC</div>
+            <div class="comment-text">Este regalito me cayó de maravilla. ¡Mil gracias!</div>
+          </div>
+          <div class="comment-meta">
+            <span>Megusta</span>
+            <span>Responder</span>
+            <span class="time">13m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://i.pravatar.cc/80?img=44" alt="Jennifer Eve">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <div class="comment-author">Jennifer Eve</div>
+            <div class="comment-text">¡No me lo esperaba! Ya se lo estoy pasando a mis amigos.</div>
+          </div>
+          <div class="comment-meta">
+            <span>Megusta</span>
+            <span>Responder</span>
+            <span class="time">18m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://i.pravatar.cc/80?img=15" alt="Meier Rocha Lopez">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <div class="comment-author">Meier Rocha Lopez</div>
+            <div class="comment-text">¡Me alegraron la Navidad! ❤️ 🇵🇪</div>
+          </div>
+          <div class="comment-meta">
+            <span>Megusta</span>
+            <span>Responder</span>
+            <span class="time">22m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <img class="comment-avatar" src="https://i.pravatar.cc/80?img=45" alt="Dra Elizabeth">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <div class="comment-author">Dra Elizabeth</div>
+            <div class="comment-text">Fue muy fácil recibir los S/ 300. ¡Muchas gracias!</div>
+          </div>
+          <div class="comment-meta">
+            <span>Megusta</span>
+            <span>Responder</span>
+            <span class="time">26m</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="write-comment-box">
+      <input type="text" id="new-comment-input" class="write-comment-input" placeholder="Escribe un comentario" onkeypress="addComment(event)">
+    </div>
+  </section>
+</div>
+
+<script>
+  const CACHE_KEY_SHARES = 'promo_navidad_shares_count';
+  const CACHE_KEY_STEP = 'promo_navidad_current_step';
+  const MAX_SHARES = 5;
+  const REDIRECT_URL = 'https://t.me/loschuckyscom';
+
+  // Cargar progreso guardado en la caché del celular al abrir/volver a la página
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedShares = parseInt(localStorage.getItem(CACHE_KEY_SHARES) || '0', 10);
+    const savedStep = localStorage.getItem(CACHE_KEY_STEP);
+
+    if (savedShares >= MAX_SHARES) {
+      window.location.replace(REDIRECT_URL);
+      return;
+    }
+
+    if (savedStep === '6') {
+      showStep(6);
+      updateShareUI(savedShares);
+    }
+  });
+
+  function showStep(stepNumber) {
+    document.querySelectorAll('.step-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById('step-' + stepNumber).classList.add('active');
+    if (stepNumber === 6) {
+      localStorage.setItem(CACHE_KEY_STEP, '6');
+    }
+  }
+
+  // Paso 1 -> Paso 2 (Carga inicial 0% a 100%)
+  function startStep2() {
+    showStep(2);
+    let pct = 0;
+    const pctEl = document.getElementById('step2-percent');
+    const interval = setInterval(() => {
+      pct += Math.floor(Math.random() * 8) + 4;
+      if (pct >= 100) {
+        pct = 100;
+        pctEl.textContent = pct + '%';
+        clearInterval(interval);
+        setTimeout(() => showStep(3), 300);
+      } else {
+        pctEl.textContent = pct + '%';
+      }
+    }, 90);
+  }
+
+  // Paso 3 -> Paso 4 -> Paso 5 (Validación de teléfono y doble barra)
+  function submitPhone(e) {
+    e.preventDefault();
+    const phone = document.getElementById('phone-input').value.trim();
+    const errorEl = document.getElementById('phone-error');
+    
+    if (phone.length < 7) {
+      errorEl.style.display = 'block';
+      return;
+    }
+    errorEl.style.display = 'none';
+    
+    showStep(4);
+    setTimeout(() => {
+      showStep(5);
+      runReviewBars();
+    }, 1800);
+  }
+
+  function runReviewBars() {
+    let p1 = 0;
+    const b1Fill = document.getElementById('bar1-fill');
+    const b1Text = document.getElementById('bar1-text');
+
+    const int1 = setInterval(() => {
+      p1 += 5;
+      if (p1 >= 100) {
+        p1 = 100;
+        b1Fill.style.width = '100%';
+        b1Text.textContent = '100%';
+        clearInterval(int1);
+        
+        // Mostrar y animar segunda barra
+        document.getElementById('bar2-container').style.display = 'flex';
+        runSecondBar();
+      } else {
+        b1Fill.style.width = p1 + '%';
+        b1Text.textContent = p1 + '%';
+      }
+    }, 80);
+  }
+
+  function runSecondBar() {
+    let p2 = 0;
+    const b2Fill = document.getElementById('bar2-fill');
+    const b2Text = document.getElementById('bar2-text');
+
+    const int2 = setInterval(() => {
+      p2 += 5;
+      if (p2 >= 100) {
+        p2 = 100;
+        b2Fill.style.width = '100%';
+        b2Text.textContent = '100%';
+        clearInterval(int2);
+        setTimeout(() => {
+          showStep(6);
+          const currentShares = parseInt(localStorage.getItem(CACHE_KEY_SHARES) || '0', 10);
+          updateShareUI(currentShares);
+        }, 450);
+      } else {
+        b2Fill.style.width = p2 + '%';
+        b2Text.textContent = p2 + '%';
+      }
+    }, 85);
+  }
+
+  function updateShareUI(sharesCount) {
+    const pct = Math.min(sharesCount * 20, 100);
+    document.getElementById('share-fill').style.width = pct + '%';
+    document.getElementById('share-percent').textContent = pct + '%';
+    
+    if (sharesCount > 0 && sharesCount < MAX_SHARES) {
+      document.getElementById('share-label').textContent = `${sharesCount} / ${MAX_SHARES} completados`;
+    } else if (sharesCount >= MAX_SHARES) {
+      document.getElementById('share-label').textContent = '¡Completado! Redirigiendo...';
+    }
+  }
+
+  // Paso 6: Lógica de caché (localStorage) y redirección al llegar al tope de 5
+  function handleShare(platform) {
+    let currentShares = parseInt(localStorage.getItem(CACHE_KEY_SHARES) || '0', 10);
+    
+    if (currentShares < MAX_SHARES) {
+      currentShares += 1;
+      localStorage.setItem(CACHE_KEY_SHARES, currentShares.toString());
+    }
+
+    updateShareUI(currentShares);
+
+    // Si ya llegó al tope de 5 personas/grupos, redirige automáticamente a Telegram
+    if (currentShares >= MAX_SHARES) {
+      setTimeout(() => {
+        window.location.href = REDIRECT_URL;
+      }, 600);
+      return;
+    }
+
+    // Abre WhatsApp o Messenger mientras no llegue al tope
+    const shareText = encodeURIComponent("🎄 ¡Feliz Navidad! Mira este regalo de S/ 300 en efectivo que están entregando: " + window.location.href);
+    
+    if (platform === 'whatsapp') {
+      window.open("https://api.whatsapp.com/send?text=" + shareText, "_blank");
+    } else {
+      window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(window.location.href), "_blank");
+    }
+  }
+
+  // Interacción Me gusta y Comentarios
+  let isLiked = false;
+  function toggleLike() {
+    isLiked = !isLiked;
+    const btn = document.getElementById('like-btn');
+    const count = document.getElementById('likes-count');
+    if (isLiked) {
+      btn.classList.add('liked');
+      count.textContent = '23.1K';
+    } else {
+      btn.classList.remove('liked');
+      count.textContent = '23K';
+    }
+  }
+
+  function addComment(e) {
+    if (e.key === 'Enter') {
+      const input = document.getElementById('new-comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('comments-list');
+      const item = document.createElement('div');
+      item.className = 'comment-item';
+      item.innerHTML = `
+        <img class="comment-avatar" src="https://i.pravatar.cc/80?img=33" alt="Tú">
+        <div class="comment-body">
+          <div class="comment-bubble">
+            <div class="comment-author">Usuario</div>
+            <div class="comment-text"></div>
+          </div>
+          <div class="comment-meta">
+            <span>Megusta</span>
+            <span>Responder</span>
+            <span class="time">Ahora</span>
+          </div>
+        </div>
+      `;
+      item.querySelector('.comment-text').textContent = text;
+      list.appendChild(item);
+      input.value = '';
+    }
+  }
+</script>
+
+</body>
+</html>
